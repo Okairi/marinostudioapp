@@ -1,0 +1,567 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 760px;
+  min-height: 470px;
+  background: var(--base);
+}
+
+.toolbar {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  flex: 0 0 56px;
+  padding: 0 15px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.brand, .toolbar-group, .toolbar-actions, .project, .session, .transport-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -.35px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 7px;
+  background: var(--accent);
+}
+
+.brand-mark::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background: var(--onAccent);
+  mask: url('../../assets/marino-mark.svg') center / contain no-repeat;
+}
+
+.toolbar-group { gap: 2px; padding-left: 10px; border-left: 1px solid var(--line); }
+.toolbar-actions { gap: 8px; margin-left: auto; }
+.toolbar-actions .MuiButton-root { padding-inline: 13px; }
+.toolbar-actions .language-select { flex: 0 0 auto; font-size: 11px; }
+.language-select .MuiSelect-select { padding: 5px 25px 5px 8px; }
+.language-select .MuiSelect-icon { right: 3px; font-size: 16px; }
+.toolbar-actions .MuiButton-root.Mui-disabled { color: var(--muted); background: var(--selection); }
+.tool-wrap { display: inline-flex; }
+
+.project {
+  flex: 1;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.project input {
+  width: clamp(130px, 17vw, 240px);
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+.project input:hover, .project input:focus { border-color: var(--line); background: var(--base); }
+
+.session { gap: 6px; white-space: nowrap; color: var(--muted); font-size: 11px; }
+.session span { width: 6px; height: 6px; border-radius: 50%; background: var(--session); }
+
+.workspace, .workspace-rows { flex: 1; min-height: 0; min-width: 0; }
+.workspace { display: flex; }
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 76px;
+  gap: 4px;
+  padding: 8px 5px;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+  overflow: auto;
+}
+
+.sidebar .MuiListItemButton-root {
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 2px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.sidebar .MuiListItemButton-root.Mui-selected {
+  border-color: var(--selectionBorder);
+  background: var(--selection);
+  color: var(--accent);
+}
+
+.sidebar .sidebar-settings { margin-top: auto; }
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--panel);
+}
+
+.pane-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--raised);
+}
+
+.pane-heading h2 { margin: 0; color: var(--text); font-size: 12px; font-weight: 650; }
+.pane-heading > .MuiSvgIcon-root { font-size: 16px; }
+.splitter { flex: 0 0 5px; background: var(--base); transition: background-color 120ms; }
+.splitter:hover, .splitter:focus-visible, .splitter[data-separator="active"] { background: var(--accent); }
+.splitter-horizontal { flex-basis: 6px; }
+
+.empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  flex: 1;
+  gap: 8px;
+  padding: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.empty strong { color: var(--text); font-size: 12px; font-weight: 600; }
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+}
+.empty-icon .MuiSvgIcon-root { font-size: 20px; }
+
+.aspect {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 10px ui-monospace, monospace;
+}
+
+.monitor {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  container-type: size;
+  background: var(--base);
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  width: min(100%, calc(100cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  background: var(--screen);
+}
+
+.screen-frame {
+  position: absolute;
+  inset: 8%;
+  border: 1px dashed var(--line);
+  pointer-events: none;
+}
+
+.screen .empty .MuiSvgIcon-root { color: var(--accent); font-size: 22px; }
+.transport {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 42px;
+  padding: 0 9px;
+  border-top: 1px solid var(--line);
+}
+.transport code, .timeline-status { color: var(--accent); font: 11px ui-monospace, monospace; white-space: nowrap; }
+.transport code span { color: var(--muted); }
+.transport-buttons:last-child { justify-content: flex-end; }
+
+.timeline-heading { justify-content: flex-start; }
+.timeline-actions { display: contents; }
+.timeline-status { margin-left: auto; }
+.timeline-scroll { overflow: auto; flex: 1; background: var(--base); }
+.timeline-grid {
+  --track-width: 156px;
+  --tick-spacing: 14px;
+  --ruler-height: 30px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--track-width) minmax(910px, 1fr);
+  grid-template-rows: var(--ruler-height);
+  grid-auto-rows: 38px;
+  min-width: max-content;
+  min-height: 100%;
+}
+.track-heading, .ruler {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--panel);
+}
+.track-heading {
+  z-index: 4;
+  left: 0;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+.ruler {
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px var(--tick-spacing));
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 100% 6px;
+}
+.ruler span {
+  position: absolute;
+  top: 4px;
+  padding-left: 6px;
+  color: var(--muted);
+  font: 10px ui-monospace, monospace;
+}
+.track { display: contents; }
+.track-label, .track-lane { border-bottom: 1px solid var(--line); }
+.track-label {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 11px;
+}
+.track-label code { margin-left: auto; color: var(--muted); font-size: 10px; }
+.track-icon { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; font-size: 14px; }
+.track-icon[data-color="text"] { color: var(--trackText); background: var(--trackTextBg); }
+.track-icon[data-color="video"] { color: var(--trackVideo); background: var(--trackVideoBg); }
+.track-icon[data-color="audio"] { color: var(--trackAudio); background: var(--trackAudioBg); }
+.timeline-grid[data-grid="true"] .track-lane {
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(5 * var(--tick-spacing)));
+}
+.playhead {
+  position: absolute;
+  z-index: 1;
+  top: var(--ruler-height);
+  bottom: 0;
+  left: var(--track-width);
+  width: 1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.playhead::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  content: '';
+}
+.timeline-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 29px;
+  padding: 0 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+}
+.footer-dot { margin-inline: 3px; }
+.timeline-footer .MuiIconButton-root { font-size: 10px; }
+
+@media (max-width: 1000px) {
+  .transport code span { display: none; }
+  .toolbar { gap: 8px; }
+  .project { flex-direction: column; gap: 0; }
+  .project input { width: 100%; padding-block: 2px; }
+  .project .session { max-width: 100%; white-space: normal; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splitter { transition: none; }
+}
+
+
+.media-library { position: relative; container-type: inline-size; }
+.media-library .pane-heading .MuiButton-root {
+  min-width: 0;
+  line-height: 1.2;
+  text-align: center;
+}
+.library-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 8px; }
+.library-filters .MuiInputBase-root { font-size: 11px; }
+.library-filters .MuiInputBase-input { padding: 7px 8px; }
+.library-filters .MuiSelect-select { padding-right: 24px; }
+@container (max-width: 210px) {
+  .library-filters { grid-template-columns: minmax(0, 1fr); }
+}
+.media-progress { display: grid; gap: 5px; padding: 0 8px 6px; color: var(--muted); font-size: 11px; }
+.asset-list { list-style: none; margin: 0; padding: 0 6px 6px; overflow: auto; }
+.asset-row { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.asset-row .MuiListItemButton-root { min-width: 0; padding: 5px 4px; gap: 6px; border-radius: 4px; }
+.asset-row .MuiListItemButton-root.Mui-selected { background: var(--selection); }
+.asset-thumb {
+  display: grid;
+  flex: 0 0 clamp(26px, 4vw, 46px);
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 3px;
+  color: var(--accent);
+  background: var(--base);
+}
+.asset-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.asset-info { display: grid; min-width: 0; color: var(--muted); font-size: 10px; }
+.asset-info > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asset-info strong { color: var(--text); font-size: 11px; font-weight: 650; }
+.media-drop {
+  position: absolute;
+  z-index: 4;
+  inset: 5px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  border: 2px dashed;
+  border-radius: 6px;
+  text-align: center;
+  pointer-events: none;
+}
+.preview-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.screen > video, .screen > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.screen .empty { min-width: 0; overflow-wrap: anywhere; }
+.asset-transport { grid-template-columns: auto minmax(32px, 1fr) auto; column-gap: 12px; }
+.asset-transport .transport-buttons { gap: 2px; }
+.asset-transport .transport-buttons .MuiSlider-root { width: clamp(24px, 4vw, 58px); margin-inline: 4px; }
+
+@media (max-width: 1000px) {
+  .asset-transport code span { display: inline; }
+  .asset-transport { column-gap: 8px; }
+}
+
+
+.editing-grid { grid-template-columns: var(--track-width) minmax(var(--lane-width), 1fr); }
+.interactive-ruler, .timeline-clip { touch-action: none; user-select: none; }
+.interactive-ruler { cursor: ew-resize; }
+.editing-grid .track-lane { position: relative; min-width: 0; }
+.track-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-label > .tool-wrap { margin-right: -5px; }
+.timeline-clip {
+  display: flex;
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  align-items: stretch;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: grab;
+  color: var(--trackVideo);
+  background: var(--trackVideoBg);
+}
+.timeline-clip:active { cursor: grabbing; }
+.timeline-clip[data-kind="text"] { color: var(--trackText); background: var(--trackTextBg); }
+.timeline-clip[data-kind="audio"] { color: var(--trackAudio); background: var(--trackAudioBg); }
+.timeline-clip[data-selected="true"] { box-shadow: inset 0 0 0 1px var(--accent); border-color: var(--accent); }
+.timeline-clip button { background: transparent; color: inherit; border: 0; font: inherit; }
+.timeline-clip .clip-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 3px; text-align: left; font-size: 10px; cursor: inherit; }
+.timeline-clip .trim-handle { padding: 0; width: 6px; flex: 0 0 6px; cursor: ew-resize; }
+.timeline-clip .trim-handle:hover { background: currentColor; }
+.timeline-clip button:focus-visible { outline-offset: -2px; }
+.timeline-controls, .composition-heading { display: flex; min-width: 0; align-items: center; gap: 5px; }
+.timeline-controls .MuiFormControlLabel-root { margin: 0 8px 0 0; }
+.timeline-controls .MuiFormControlLabel-label { font-size: 11px; }
+.timeline-heading .MuiButton-root { white-space: nowrap; }
+.editing-grid .playhead { z-index: 2; }
+.asset-row > .tool-wrap .MuiIconButton-root { padding: 3px; }
+.inspector-fields, .export-fields.MuiDialogContent-root { display: flex; flex-direction: column; gap: 12px; overflow: auto; padding: 12px; }
+.export-fields.MuiDialogContent-root { padding-top: 8px; }
+.composition-screen { background: var(--composition-matte); }
+.composition-screen .empty strong { color: var(--composition-label); }
+.composition-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+.pane.preview { overflow: hidden; }
+.asset-row button[data-asset-dragging] { cursor: grab; user-select: none; touch-action: none; }
+.asset-row button[data-asset-dragging="true"] { color: var(--accent); background: var(--selection); cursor: grabbing; }
+
+.editor:is([data-layout="tablet"], [data-layout="mobile"]) {
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.compact-workspace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.compact-workspace-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.compact-workspace-panels {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  min-height: 514px;
+  grid-template-rows: minmax(220px, 1fr) minmax(294px, 1.05fr);
+}
+
+.compact-upper {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.compact-upper > .MuiCollapse-root { flex: 0 0 auto; }
+.compact-upper .MuiCollapse-wrapperInner { height: 100%; }
+.tablet-side-panel {
+  width: clamp(245px, 32vw, 320px);
+  height: 100%;
+  border-inline: 1px solid var(--line);
+}
+
+.compact-preview { flex: 1; min-width: 0; min-height: 0; }
+.compact-timeline { min-width: 0; min-height: 0; border-top: 1px solid var(--line); }
+.compact-timeline .timeline-scroll { overscroll-behavior-x: contain; }
+.compact-timeline .interactive-ruler { touch-action: pan-x pan-y; }
+.compact-timeline .timeline-grid {
+  --track-width: 120px;
+  --ruler-height: 36px;
+  grid-auto-rows: 48px;
+}
+.compact-timeline .track-label { gap: 4px; padding-inline: 6px; }
+.compact-timeline .track-icon { flex: 0 0 18px; }
+.compact-timeline .trim-handle {
+  flex-basis: clamp(6px, 18%, 14px);
+  border-inline: 1px solid currentColor;
+}
+.compact-timeline .pane-heading, .compact-timeline .timeline-footer { flex-basis: auto; min-height: 44px; }
+.compact-timeline .timeline-footer { gap: 6px; padding-inline: 8px; }
+.compact-timeline .timeline-controls { gap: 0; }
+.compact-timeline .timeline-controls .MuiFormControlLabel-root { margin-right: 3px; }
+.compact-timeline .timeline-controls .MuiCheckbox-root { padding: 10px; }
+
+.compact-workspace .MuiIconButton-root,
+.editor-drawer .MuiIconButton-root { min-width: 44px; min-height: 44px; }
+.compact-workspace .MuiButton-root,
+.compact-workspace .pane-heading,
+.editor-drawer .pane-heading { min-height: 44px; }
+
+.media-touch-hint {
+  margin: 8px 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.compact-workspace .asset-row button[data-asset-dragging] { touch-action: pan-y; }
+.compact-workspace .asset-row > .MuiListItemButton-root,
+.editor-drawer .asset-row > .MuiListItemButton-root { min-height: 48px; }
+
+.editor-drawer.MuiDrawer-paper { width: min(100%, 360px); overflow: hidden; }
+.editor-drawer-actions {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  border-bottom: 1px solid var(--line);
+  padding: env(safe-area-inset-top) 8px 0;
+}
+.editor-drawer > .pane { flex: 1; height: auto; }
+.editor-drawer .MuiInputBase-root, .MuiDialog-paperFullScreen .MuiInputBase-root { font-size: 16px; }
+.editor-drawer .pane-heading .MuiButton-root,
+.MuiDialog-paperFullScreen .MuiButton-root { min-height: 44px; }
+.MuiDialog-paperFullScreen .MuiDialogActions-root {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+.MuiDialog-paperFullScreen .MuiListItemButton-root { overflow-wrap: anywhere; }
+
+.editor[data-layout="mobile"] .toolbar {
+  display: grid;
+  grid-template-areas: "brand actions actions" "project-actions history project";
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 2px 4px;
+  height: auto;
+  flex: 0 0 auto;
+  padding: 4px 6px;
+}
+.editor[data-layout="mobile"] .brand { grid-area: brand; gap: 6px; }
+.editor[data-layout="mobile"] .toolbar-project-actions { grid-area: project-actions; }
+.editor[data-layout="mobile"] .toolbar-history { grid-area: history; }
+.editor[data-layout="mobile"] .toolbar-group { gap: 0; padding: 0; border: 0; }
+.editor[data-layout="mobile"] .project { grid-area: project; }
+.editor[data-layout="mobile"] .project input { font-size: 16px; }
+.editor[data-layout="mobile"] .session { font-size: 10px; line-height: 1.1; }
+.editor[data-layout="mobile"] .session span { flex: 0 0 6px; }
+.editor[data-layout="mobile"] .toolbar-actions { grid-area: actions; gap: 2px; }
+.editor[data-layout="mobile"] .toolbar :is(.MuiIconButton-root, .MuiButton-root) { min-width: 44px; min-height: 44px; padding: 0; }
+.editor[data-layout="mobile"] .toolbar-actions .language-select { min-height: 44px; }
+.editor[data-layout="mobile"] .timeline-heading { flex-wrap: wrap; gap: 0 6px; padding: 4px 8px 0; }
+.editor[data-layout="mobile"] .timeline-actions { display: flex; flex: 1 0 100%; order: 1; }
+.editor[data-layout="mobile"] .timeline-actions .MuiButton-root {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 4px;
+  white-space: normal;
+  line-height: 1.15;
+}
+.editor[data-layout="mobile"] .timeline-grid { --track-width: 110px; }
+.editor[data-layout="mobile"] .transport { flex-basis: 48px; }
+.editor[data-layout="mobile"] .asset-transport { column-gap: 5px; padding-inline: 5px; }
